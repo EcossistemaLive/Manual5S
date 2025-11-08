@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual 5S Completo - Casa Goianita | Gestão de Estoque e Operações</title>
+    
+    <!-- Fontes do Sistema de Design -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tokens CSS - Sistema de Design Live Consultoria */
+        :root {
+            /* Paleta Principal */
+            --primary-bg: #06192a;
+            --card-bg: #0A243D;
+            --accent-color: #00e800;
+            
+            /* Textos */
+            --text-primary: #ffffff;
+            --text-muted: #cccccc;
+            --text-subtle: #a0a0a0;
+            
+            /* Bordas e Efeitos */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-glow: 0 0 8px rgba(0, 232, 0, 0.7);
+            
+            /* Tipografia */
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Merriweather', serif;
+            --font-size-base: 1.1rem;
+            --font-size-h3: 1.5rem;
+            --font-size-h2: clamp(2rem, 4vw, 2.5rem);
+            --font-size-h1: clamp(2.5rem, 5vw, 3rem);
+            
+            /* Espaçamento */
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+        }
+
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--primary-bg);
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+        }
+
+        /* Header Fixo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(6, 25, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-sm);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .content {
+            margin-top: 80px;
+            padding: 20px;
+            max-width: 1200px;
+            margin-left: 30px; /* Margem inicial pequena, ajustada quando sidebar expande */
+            margin-right: auto;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Componente Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+                        0 0 20px rgba(0, 232, 0, 0.1);
+        }
+
+        .card:focus-visible {
+            outline: 3px solid var(--accent-color);
+        }
+
+        /* Card de Diagnóstico Especial */
+        .card-diagnostico {
+            border-left: 3px solid var(--accent-color);
+            font-family: var(--font-secondary);
+        }
+
+        /* Card de Processo */
+        .card-processo {
+            border-left: 4px solid #ff6b35;
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(255, 107, 53, 0.05) 100%);
+        }
+
+        /* Card de IA */
+        .card-ia {
+            border-left: 4px solid #9b59b6;
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(155, 89, 182, 0.05) 100%);
+        }
+
+        /* Tipografia */
+        h1 {
+            font-size: var(--font-size-h1);
+            color: var(--accent-color);
+            margin-bottom: var(--space-md);
+            text-align: center;
+            text-shadow: var(--accent-glow);
+        }
+
+        h2 {
+            font-size: var(--font-size-h2);
+            color: var(--accent-color);
+            margin: var(--space-lg) 0 var(--space-md) 0;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: var(--space-sm);
+        }
+
+        h3 {
+            font-size: var(--font-size-h3);
+            color: var(--text-primary);
+            margin: var(--space-md) 0 var(--space-sm) 0;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin: var(--space-md) 0 var(--space-sm) 0;
+        }
+
+        h5 {
+            font-size: 1.2rem;
+            color: #9b59b6;
+            margin: var(--space-md) 0 var(--space-sm) 0;
+        }
+
+        p {
+            color: var(--text-subtle);
+            margin-bottom: var(--space-sm);
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Tabelas */
+        .table-container {
+            overflow-x: auto;
+            margin: var(--space-md) 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: var(--space-sm);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: rgba(0, 232, 0, 0.1);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        /* Tabela de Processo */
+        .process-table th {
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+        }
+
+        /* Tabela de IA */
+        .ia-table th {
+            background: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+
+        /* Linha do Tempo Vertical */
+        .timeline {
+            position: relative;
+            padding: var(--space-md) 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-color);
+            box-shadow: var(--accent-glow);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--space-lg);
+            padding-left: var(--space-xl);
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            transform: translateX(50px);
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: var(--accent-glow);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+        }
+
+        .timeline-title {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Badges e Destacues */
+        .badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .badge-processo {
+            background: #ff6b35;
+        }
+
+        .badge-ia {
+            background: #9b59b6;
+        }
+
+        .highlight-box {
+            background: rgba(0, 232, 0, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+            padding: var(--space-sm);
+            margin: var(--space-sm) 0;
+        }
+
+        .highlight-box-processo {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid #ff6b35;
+        }
+
+        .highlight-box-ia {
+            background: rgba(155, 89, 182, 0.1);
+            border: 1px solid #9b59b6;
+        }
+
+        .highlight-box .icon {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Lista de Etapas */
+        .steps-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+            margin-bottom: var(--space-sm);
+            background: rgba(0, 232, 0, 0.05);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: var(--space-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Lista de Processo */
+        .process-steps {
+            counter-reset: process-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .process-steps li {
+            counter-increment: process-counter;
+            position: relative;
+            padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+            margin-bottom: var(--space-sm);
+            background: rgba(255, 107, 53, 0.05);
+            border-left: 3px solid #ff6b35;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .process-steps li::before {
+            content: counter(process-counter);
+            position: absolute;
+            left: var(--space-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ff6b35;
+            color: var(--primary-bg);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Correção para listas aninhadas dentro de steps */
+        .process-steps ul {
+            list-style-type: disc;
+            padding-left: 30px;
+            margin-top: var(--space-sm);
+            counter-reset: none; /* Impede que a lista interna continue a contagem */
+        }
+        .process-steps ul li {
+            background: none;
+            border: none;
+            padding: 0 0 var(--space-sm) 0;
+            margin: 0;
+            counter-increment: none; /* Impede incremento do contador */
+            position: relative; /* Garante o alinhamento correto */
+        }
+        .process-steps ul li::before {
+            display: none; /* Remove o número customizado */
+        }
+
+
+        /* Lista de IA */
+        .ia-steps {
+            counter-reset: ia-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .ia-steps li {
+            counter-increment: ia-counter;
+            position: relative;
+            padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+            margin-bottom: var(--space-sm);
+            background: rgba(155, 89, 182, 0.05);
+            border-left: 3px solid #9b59b6;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .ia-steps li::before {
+            content: counter(ia-counter);
+            position: absolute;
+            left: var(--space-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            background: #9b59b6;
+            color: var(--primary-bg);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Seções de Processo */
+        .processo-section {
+            border-left: 4px solid #ff6b35;
+            padding-left: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        /* Seções de IA */
+        .ia-section {
+            border-left: 4px solid #9b59b6;
+            padding-left: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Responsividade */
+        @media (min-width: 768px) {
+            main {
+                padding: var(--space-lg) var(--space-md);
+            }
+            
+            .timeline::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .timeline-item {
+                width: 45%;
+                padding-left: 0;
+                padding-right: var(--space-md);
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 55%;
+                padding-left: var(--space-md);
+                padding-right: 0;
+            }
+            
+            .timeline-item::before {
+                left: auto;
+                right: -10px;
+            }
+            
+            .timeline-item:nth-child(even)::before {
+                left: -10px;
+                right: auto;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: var(--space-lg) var(--space-md);
+            text-align: center;
+            margin-top: var(--space-xl);
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+
+
+        /* Destaque de valor */
+        .value-highlight {
+            background: linear-gradient(135deg, rgba(0, 232, 0, 0.1) 0%, rgba(0, 232, 0, 0.05) 100%);
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+            margin: var(--space-md) 0;
+            text-align: center;
+        }
+
+        .value-highlight h3 {
+            color: var(--accent-color);
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Estilos para impressão */
+        @media print {
+            @page {
+                margin: 1cm;
+            }
+            
+            header, .nav-menu, footer, button {
+                display: none !important;
+            }
+            
+            main {
+                margin-top: 0 !important;
+            }
+            
+            .card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            
+            .timeline-item {
+                break-inside: avoid;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            h1, h2, h3, h4 {
+                color: black !important;
+            }
+            
+            .badge {
+                background: #ccc !important;
+                color: black !important;
+            }
+        }
+
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            background-color: #f0f0f0;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+            display: none; /* Inicialmente oculta */
+        }
+        .content {
+            margin-left: 30px; /* Margem inicial pequena, ajustada quando sidebar expande */
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+        }
+        .expand-btn {
+            position: fixed;
+            left: 0;
+            top: 20px;
+            background-color: #ddd;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .expanded .content {
+            margin-left: 220px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Fixo -->
+    <header>
+        <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" 
+             alt="Logo Live Consultoria" class="logo" loading="lazy">
+        <div class="header-title">Manual 5S Completo - Casa Goianita</div>
+    </header>
+
+    <button class="expand-btn" onclick="toggleSidebar()">▶</button>
+    <div class="sidebar" id="sidebar">
+        <!-- Navegação Lateral -->
+        <nav class="nav-menu">
+            <a href="#introducao">Introdução</a>
+            <a href="#metodologia">Metodologia</a>
+            <a href="#plano">Plano de execução</a>
+            <a href="#aquisicao">Aquisição</a>
+            <a href="#aplicacao">Aplicação 5S</a>
+            <a href="#saida">Saída de Estoque</a>
+            <a href="#gestao">Gestão</a>
+            <a href="#resumo">Resumo</a>
+        </nav>
+    </div>
+
+    <main class="content" id="content">
+        <!-- Seção de Introdução -->
+        <section id="introducao" class="fade-in">
+            <h1>Manual Completo 5S: Gestão de Estoque Casa Goianita</h1>
+            
+            <div class="card card-diagnostico">
+                <h2>Prezado(a) Estoquista!</h2>
+                <p>Com alegria, apresentamos o manual completo de gestão do estoque, integrando as rotinas operacionais cruciais de <strong>Compras</strong> e <strong>Vendas/Retirada</strong>, sempre sob a ótica da excelência e disciplina promovida pela metodologia 5S.</p>
+                
+                <div class="value-highlight">
+                    <h3>Nosso Desafio</h3>
+                    <p>A gestão eficiente do estoque de utilidades domésticas, com grande variedade de itens, requer um processo robusto que minimize desperdícios (custo) e maximize o valor para o cliente (qualidade e disponibilidade).</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <span class="icon">📋</span>
+                    <strong>Estrutura do Manual:</strong> O processo está dividido em três macroetapas: <em>Aquisição</em> (Integração 5S e Compras), <em>Gestão Operacional</em> (5S por Senso) e <em>Saída de Estoque</em> (Vendas e Transferências).
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção da Metodologia -->
+        <section id="metodologia" class="fade-in">
+            <h2>O que é a Metodologia 5S?</h2>
+            
+            <div class="card">
+                <p>O nome 5S vem de cinco palavras japonesas que definem as cinco etapas do processo. No Brasil, adaptamos essas palavras para cinco "Sensos", pois eles representam uma mudança de comportamento e atitude.</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S (Japonês)</th>
+                                <th>Senso (Português)</th>
+                                <th>Objetivo Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Seiri</strong></td>
+                                <td>Senso de <strong>Utilização</strong> / Descarte</td>
+                                <td>Identificar e eliminar tudo o que é desnecessário no estoque.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Seiton</strong></td>
+                                <td>Senso de <strong>Ordenação</strong> / Organização</td>
+                                <td>Encontrar e definir o lugar certo para cada coisa.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Seisou</strong></td>
+                                <td>Senso de <strong>Limpeza</strong></td>
+                                <td>Manter o ambiente limpo e descobrir <em>porque</em> ele suja.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Seiketsu</strong></td>
+                                <td>Senso de <strong>Padronização</strong> / Saúde</td>
+                                <td>Criar regras e padrões para manter organização e limpeza.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shitsuke</strong></td>
+                                <td>Senso de <strong>Disciplina</strong> / Autodisciplina</td>
+                                <td>Transformar o 5S em hábito, garantindo melhoria contínua.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção do Plano de Jogo -->
+        <section id="plano" class="fade-in">
+            <h2>Como Este Programa Funciona (Nosso Plano de execução)</h2>
+            
+            <div class="card">
+                <p>Para que o 5S funcione, ele precisa ser um projeto de toda a empresa, e não uma tarefa isolada. Por isso, a implantação segue alguns passos iniciais liderados pela gestão.</p>
+                
+                <ol class="steps-list">
+                    <li>
+                        <strong>Formação da Equipe de Implantação e Engajamento da Liderança</strong>
+                        <p>A diretoria e a liderança estão 100% envolvidas. Uma equipe com pessoas de diferentes setores foi formada com papéis bem definidos.</p>
+                    </li>
+                    <li>
+                        <strong>Treinamento e Conscientização (O que estamos fazendo agora!)</strong>
+                        <p>Todos na empresa, do administrativo ao estoque, devem ser treinados. A cultura não pode ser implementada pela metade.</p>
+                    </li>
+                    <li>
+                        <strong>Pré-Trabalho (Análise da Situação Atual)</strong>
+                        <p>Registramos como o estoque está hoje, fotografando todas as áreas para comparar com o depois e celebrar nossas conquistas.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Seção de Aquisição e Recebimento -->
+        <section id="aquisicao" class="fade-in">
+            <h2>I. Aquisição e Recebimento de Produtos (Processo de Compras)</h2>
+            
+            <div class="card card-processo">
+                <p>Este processo visa garantir que apenas o material necessário seja adquirido (Seiri) e que seu recebimento e cadastramento sejam padronizados (Seiketsu).</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #f0ad4e; background: linear-gradient(135deg, var(--card-bg) 0%, rgba(240, 173, 78, 0.05) 100%);">
+                <h3 style="color: #f0ad4e; margin-top: 0; font-size: 1.4rem;">Nota sobre Ferramentas e Custos</h3>
+                <p>As melhorias de automação (como integração com ERP, leitores de código de barras e ferramentas de BI) representam o cenário ideal (Kaizen).</p>
+                <p>Caso a implementação completa não seja viável imediatamente por questões de custo, as funcionalidades podem ser replicadas em ferramentas alternativas (como planilhas avançadas e ferramentas de IA).</p>
+                <p style="color: var(--text-muted); margin-bottom: 0;">Nesses casos, os dados podem ser inseridos manualmente pelo vendedor, estoquista ou gerente, mantendo o fluxo do processo 5S e reduzindo os custos de implantação e manutenção de software.</p>
+            </div>
+
+            <div class="processo-section">
+                <h4>A. Senso de Utilização (Seiri) no Planejamento de Compras</h4>
+                
+                <div class="card">
+                    <p>O Seiri atua na fase de planejamento, garantindo que não se compre em excesso ou produtos desnecessários, otimizando o fluxo de caixa.</p>
+                    
+                    <div class="table-container">
+                        <table class="process-table">
+                            <thead>
+                                <tr>
+                                    <th>Passo</th>
+                                    <th>Detalhamento da Tarefa (Como Implantar)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. Identificação da Necessidade</strong></td>
+                                    <td>A compra é disparada pelo acompanhamento de produtos com maior giro (ex: faqueiro, taças), solicitações de gerentes/vendedores sobre itens em falta, ou análise de promoções de fornecedores.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2. Consulta ao Histórico de Vendas</strong></td>
+                                    <td>Utilize o sistema para gerar um relatório de vendas (ex: últimos dois meses) por segmento (ex: Eletrodomésticos, Inox). Esta análise deve ser padronizada para informar o que realmente vendeu.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. Definição do Estoque Mínimo</strong></td>
+                                    <td><strong>Atenção:</strong> Para atingir o Seiketsu (Padronização), é crucial definir e alimentar o estoque mínimo (estoque regulador) no sistema. Use os relatórios de venda para definir esse nível. O sistema deve alertar quando o item estiver abaixo do mínimo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h4>B. Rotina de Cotação e Pedido com Inteligência Artificial (Processo Otimizado)</h4>
+                
+                <div class="card card-ia">
+                    <p>O processo de cotação e "rodagem do pedido" é onde a automação e a inteligência (Kaizen) podem gerar o maior ganho de produtividade e padronização (Seiketsu), transformando a dependência do "feeling" (percepção pessoal) em um processo estruturado e automático, sustentado por dados.</p>
+                </div>
+
+                <div class="ia-section">
+                    <h5>1. Integração de Inteligência na Previsão de Compra (Seiri Otimizado)</h5>
+                    <div class="card">
+                        <p>O Seiri (Senso de Utilização) tem como objetivo garantir que compremos apenas o material necessário. Para isso, precisamos de um alerta automático de demanda, substituindo a dependência da vigilância constante.</p>
+                        
+                        <ol class="ia-steps">
+                            <li>
+                                <strong>Ferramenta de Previsão de Necessidade (O que e quanto comprar)</strong>
+                                <p>Implementar uma ferramenta de Business Intelligence (BI) ou utilizar funcionalidades avançadas no sistema de gestão (ERP) que transformem os dados de vendas históricas em uma previsão de demanda.</p>
+                            </li>
+                            <li>
+                                <strong>Definição e Alimentação do Estoque Mínimo (Seiketsu)</strong>
+                                <p>Utilize o relatório de vendas dos últimos meses por segmento para calcular a média de consumo. Defina o Estoque Mínimo (Estoque Regulador) com base nessa média e cadastre no sistema (cobrindo o prazo de entrega de ~15 dias).</p>
+                            </li>
+                            <li>
+                                <strong>Alerta Automático de Demanda</strong>
+                                <p>O sistema deve ser configurado para gerar um relatório automático ou enviar um alerta (Notificação Push ou E-mail) para o comprador (Curuca) sempre que o estoque de um produto cair abaixo do nível mínimo definido.</p>
+                            </li>
+                            <li>
+                                <strong>Cálculo da Quantidade Sugerida (Previsão)</strong>
+                                <p>A ferramenta de inteligência deve calcular a quantidade ideal a ser pedida, subtraindo o estoque atual e o estoque em trânsito (o que já foi pedido) do estoque máximo desejado.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <h5>2. Otimização da Cotação e Comparação de Preços (Seiri Financeiro)</h5>
+                    <div class="card">
+                        <p>O processo de cotação deve ser rigoroso para minimizar o desperdício financeiro. O comprador frequentemente cota em vários lugares (cinco, seis, ou até mais).</p>
+                        
+                        <div class="highlight-box highlight-box-ia">
+                            <span class="icon">📄</span>
+                            <strong>Termo Técnico (XML):</strong> O XML (eXtensible Markup Language) é um formato de arquivo padrão que permite o transporte de dados de forma estruturada. Receber o orçamento neste formato permite ao sistema absorver os dados (código, quantidade, preço) sem digitação manual.
+                        </div>
+
+                        <ul class="ia-steps">
+                            <li>
+                                <strong>Padronização do Recebimento (XML)</strong>
+                                <p>Oriente os fornecedores a enviar os orçamentos em formato eletrônico (XML ou similar). O sistema de cotação deve permitir a importação desses orçamentos.</p>
+                            </li>
+                            <li>
+                                <strong>Comparação Automática de Orçamentos</strong>
+                                <p>A ferramenta fará a comparação lado a lado, destacando o menor preço para cada item solicitado, eliminando a conferência manual.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h5>3. Geração e "Rodagem" Automática do Pedido (Seiketsu no Custo)</h5>
+                    <div class="card">
+                        <p>O processo de "rodagem do pedido" (cálculo de custos e preço de venda) é complexo e manual. A automação dessa etapa garante a padronização (Seiketsu).</p>
+                        
+                        <ol class="ia-steps">
+                            <li>
+                                <strong>Integração do Pedido</strong>
+                                <p>Uma vez que o comprador autoriza o orçamento selecionado, o sistema deve gerar o Pedido de Compra Interno automaticamente, importando os itens, códigos e o Preço Unitário de Custo do fornecedor (via XML).</p>
+                            </li>
+                            <li>
+                                <strong>Cálculo Automático de Custos e IPI</strong>
+                                <p>A planilha ou módulo de compra deve conter fórmulas fixas. O IPI (Imposto sobre Produtos Industrializados) deve ser puxado do cadastro (NCM). O Custo Interno Fixo (11,5%) deve ser adicionado automaticamente.</p>
+                            </li>
+                            <li>
+                                <strong>Cálculo Automático do Preço de Venda (Markup)</strong>
+                                <p>O sistema aplica o Índice de Marcação (Markup) padrão de 205% sobre o Custo Unitário Final (Custo Base + IPI + Custo Interno). Fórmula: <strong>Preço de Venda = Custo Unitário Final x 205%</strong>.</p>
+                            </li>
+                        </ol>
+                        <p>Essa automação assegura que, ao final da "rodagem do pedido", o preço de custo e o preço de venda mínimo já estejam prontos e padronizados no sistema.</p>
+                    </div>
+
+                    <h5>Resumo das Etapas Otimizadas (Aquisição e Cotação)</h5>
+                    <div class="card">
+                        <div class="table-container">
+                            <table class="ia-table">
+                                <thead>
+                                    <tr>
+                                        <th>Processo</th>
+                                        <th>Passo Otimizado</th>
+                                        <th>Senso 5S</th>
+                                        <th>Benefício Esperado (Kaizen)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Aquisição</strong></td>
+                                        <td>Previsão de Demanda e Alerta de Estoque Mínimo (substituindo o "feeling" por dados)</td>
+                                        <td>Seiri (Utilização)</td>
+                                        <td>Redução de capital imobilizado e minimização de falta de estoque (vendas perdidas).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cotação</strong></td>
+                                        <td>Comparação Automática de Orçamentos (via importação de XML)</td>
+                                        <td>Seiri (Redução de Desperdício)</td>
+                                        <td>Economia de tempo na negociação e garantia de menor preço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rodagem do Pedido</strong></td>
+                                        <td>Cálculo Automático de IPI, Custo Interno e Markup (205%)</td>
+                                        <td>Seiketsu (Padronização)</td>
+                                        <td>Precisão na formação do preço de venda e eliminação de erros manuais.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <h4>C. Recebimento e Conferência Automatizados (Processo Otimizado)</h4>
+                
+                <div class="card card-processo">
+                    <p>O processo atual de conferência manual em relatório impresso gera desperdício de tempo e está sujeito a erros. Esta otimização (Kaizen) foca em digitalizar o processo, alinhando-o ao Seisou (inspeção) e Seiketsu (padrão).</p>
+                </div>
+
+                <div class="processo-section">
+                    <h5>Passo 1: Recebimento e Entrada Digital (Otimizando o Seiri)</h5>
+                    <div class="card">
+                        <p>Digitalizar a entrada da Nota Fiscal, substituindo a digitação manual de custos e impostos.</p>
+                        <div class="table-container">
+                            <table class="process-table">
+                                <thead>
+                                    <tr><th>Tarefa Atual (Manual)</th><th>Tarefa Otimizada (Automatizada)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Estoquista/Gestor gera relatório em branco para preenchimento manual.</td>
+                                        <td><strong>Importação do XML da Nota Fiscal:</strong> O sistema recebe o arquivo XML do fornecedor e pré-carrega o pedido esperado.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gestor (Curuca) digita manualmente IPI e custo interno (11,5%) na "Rodagem do Pedido".</td>
+                                        <td><strong>Cálculo Automático de Custos:</strong> A partir do XML, o sistema calcula o Custo Unitário Final, aplicando automaticamente o Custo Interno (11,5%).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="highlight-box highlight-box-processo">
+                            <span class="icon">💡</span>
+                            <strong>Modo de Implantar:</strong> Exigir que fornecedores enviem o XML. O sistema de gestão (ERP) deve usar a funcionalidade de "Importação de XML" para eliminar a digitação manual (redução de desperdício, Seiri).
+                        </div>
+                    </div>
+
+                    <h5>Passo 2: Conferência e Inspeção por Leitor (Kaizen e Seisou)</h5>
+                    <div class="card">
+                        <p>Substituir a contagem e anotação manual por uma conferência digital precisa e rápida.</p>
+                        <div class="table-container">
+                            <table class="process-table">
+                                <thead>
+                                    <tr><th>Tarefa Atual (Manual)</th><th>Tarefa Otimizada (Automatizada)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Estoquista preenche manualmente a quantidade no papel e anota avarias.</td>
+                                        <td><strong>Conferência via Coletor/Leitor de Código de Barras:</strong> O estoquista usa um scanner para ler o código de barras de cada item.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul class="process-steps">
+                            <li>
+                                <strong>Leitura Automática:</strong> O sistema (já alimentado pelo XML) aguarda a conferência. A cada scan, o sistema incrementa a contagem.
+                            </li>
+                            <li>
+                                <strong>Registro Digital de Avarias (Seisou):</strong> No coletor, o estoquista marca o item como "Quebrado" ou "Avaria". O sistema move a quantidade para um status de pendência ou "Ponto Estoque" automaticamente.
+                            </li>
+                            <li>
+                                <strong>Alerta de Divergência:</strong> Se o número lido não bater com o esperado (do XML), o sistema emite um alerta imediato, permitindo a correção no ato.
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <h5>Passo 3: Padronização e Localização de Estoque (Seiton e Seiketsu)</h5>
+                    <div class="card">
+                        <p>Para maximizar a eficiência pós-recebimento (Seiton), o sistema deve registrar imediatamente onde o produto foi colocado.</p>
+                        <div class="table-container">
+                            <table class="process-table">
+                                <thead>
+                                    <tr><th>Ação</th><th>Detalhamento da Automação</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Locação de Mercadoria</strong></td>
+                                        <td>Imediatamente após a conferência via scanner, o estoquista deve escanear o código da Localização (prateleira/corredor).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Identificação Visual (Mapeada)</strong></td>
+                                        <td>O sistema armazena a localização. Quando um vendedor consulta o estoque, o sistema informa a localização exata do item no depósito (Localização Mapeada), eliminando o tempo de procura.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="highlight-box highlight-box-processo">
+                            <span class="icon">🏆</span>
+                            <strong>Resultado:</strong> Essa reengenharia enraíza o Senso de Padronização (Seiketsu) e garante que os procedimentos de custo e conferência sejam uniformes e menos dependentes do esforço manual.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Aplicação dos 5S -->
+        <section id="aplicacao" class="fade-in">
+            <h2>II. Gestão Operacional do Estoque (Os 5S Detalhados)</h2>
+            
+            <div class="highlight-box">
+                <span class="icon">⚠️</span>
+                <strong>A excelência em 5S no depósito garante a segurança e a organização necessária para a movimentação rápida de utilidades domésticas (muitas vezes frágeis).</strong>
+            </div>
+
+            <!-- Timeline dos 5S -->
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-title">S1: Seiri (Senso de Utilização)</div>
+                        <span class="badge">Retirada do Inútil</span>
+                        
+                        <p><strong>Objetivo:</strong> O Seiri busca liberar espaço e focar no que agrega valor.</p>
+                        
+                        <ul>
+                            <li><strong>Destinação de Quebras e Avarias:</strong> Separe imediatamente itens quebrados ou avariados</li>
+                            <li><strong>Acionamento de Fornecedor:</strong> Para produtos novos com avaria, tire fotos e contacte o fornecedor para reposição ou reembolso</li>
+                            <li><strong>Venda de Peças Únicas:</strong> Se itens de conjuntos (ex: taças) quebrarem parcialmente, o gestor deve criar um novo código para a venda unitária do restante</li>
+                            <li><strong>Ponto Estoque:</strong> Mantenha um local para itens parcialmente quebrados que podem ser vendidos com grande desconto para recuperar o custo</li>
+                            <li><strong>Gestão de Itens Lentos:</strong> Identifique e remova itens que não giram, liberando prateleiras para os itens de alta rotatividade</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-title">S2: Seiton (Senso de Ordenação)</div>
+                        <span class="badge">Otimização de Movimento</span>
+                        
+                        <p><strong>Objetivo:</strong> O Seiton visa posicionar os materiais para otimizar tempo e movimento.</p>
+                        
+                        <ul>
+                            <li><strong>Layout Otimizado:</strong> Posicione itens de alta rotatividade (faqueiros, taças, eletrodomésticos comuns) em locais de fácil acesso. Itens de uso esporádico (como itens exclusivos da loja 135) podem ir para áreas de menor acesso</li>
+                            <li><strong>Identificação Visual:</strong> Utilize etiquetas, placas ou cores nas prateleiras e corredores. Qualquer pessoa deve ser capaz de localizar um item facilmente</li>
+                            <li><strong>Padronização FIFO:</strong> Siga o princípio First In, First Out para consumo dos itens mais velhos primeiro</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <span class="icon">📍</span>
+                            <strong>Localização Mapeada (Aprimoramento 5S):</strong> Implemente um sistema de Locação de Mercadoria no depósito (utilizando coletores, como existe na loja 135). Isso garante que o vendedor/estoquista encontre o item na primeira tentativa.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-title">S3: Seisou (Senso de Limpeza)</div>
+                        <span class="badge">Limpeza e Prevenção</span>
+                        
+                        <p><strong>Objetivo:</strong> O Seisou transforma a limpeza em uma ferramenta de inspeção.</p>
+                        
+                        <ul>
+                            <li><strong>Responsabilidade Coletiva:</strong> A limpeza é responsabilidade de todos os colaboradores, não apenas de uma equipe específica</li>
+                            <li><strong>Combate às Fontes de Sujeira:</strong> Identifique e elimine as rotinas que causam acúmulo de poeira ou resíduos no depósito. Isso pode incluir o descarte imediato de embalagens vazias e a manutenção de um ambiente adequado (boa ventilação, iluminação)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-title">S4: Seiketsu (Senso de Padronização)</div>
+                        <span class="badge">Sustentando os 3S</span>
+                        
+                        <p><strong>Objetivo:</strong> Este Senso fixa os padrões alcançados e promove a saúde e segurança.</p>
+                        
+                        <ul>
+                            <li><strong>Padronização de Processos:</strong> Garanta que todos os colaboradores envolvidos no processo de compras e estoque utilizem o sistema e os códigos de forma consistente</li>
+                            <li><strong>Procedimentos de Transferência:</strong> Mantenha o procedimento de transferência (acessível apenas ao gerente ou estoquista) padronizado para todas as lojas</li>
+                            <li><strong>Foco na Saúde:</strong> Zele pelo bem-estar físico e mental, incluindo a manutenção de áreas comuns limpas e o uso adequado de EPIs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-title">S5: Shitsuke (Senso de Disciplina)</div>
+                        <span class="badge">A Ordem Mantida</span>
+                        
+                        <p><strong>Objetivo:</strong> O Shitsuke é a base para a sustentabilidade. Envolve o desenvolvimento da autodisciplina para cumprir regras e procedimentos.</p>
+                        
+                        <ul>
+                            <li><strong>Cultura de Cumprimento:</strong> A equipe deve ter o hábito de fazer o que é correto e padronizado, sem a necessidade de fiscalização constante</li>
+                            <li><strong>Monitoramento e Auditoria:</strong> Implemente um sistema de monitoramento para verificar a aderência aos padrões</li>
+                            <li><strong>Melhoria Contínua (Kaizen):</strong> Estimule os colaboradores a buscar constantemente melhorias, identificando problemas e propondo planos de ação</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Saída de Estoque -->
+        <section id="saida" class="fade-in">
+            <h2>III. Saída de Estoque (Vendas e Transferências)</h2>
+            
+            <div class="card card-processo">
+                <p>Este processo descreve como o sistema e a logística lidam com a movimentação da mercadoria, desde a venda até a entrega ou transferência. A automação (Kaizen) é focada em transformar gargalos manuais em processos padronizados (Seiketsu).</p>
+            </div>
+
+            <div class="processo-section">
+                <h4>A. Melhorias na Transferência Interlojas (Foco em Seiton e Shitsuke)</h4>
+                <div class="card">
+                    <p>O processo atual de transferência exige que o vendedor ligue para a outra filial para confirmar o estoque, pois o estoque online não é 100% confiável. Essa chamada manual representa um desperdício de tempo. A automação foca em eliminar a incerteza.</p>
+                </div>
+
+                <h5>1. Padronização e Mapeamento da Localização (Seiton Otimizado)</h5>
+                <div class="card">
+                    <p>O maior problema é a desorganização que se reflete na imprecisão do estoque digital. O objetivo é garantir que o sistema (ERP) registre não só <strong>quanto</strong> se tem, mas <strong>onde</strong> está, com 100% de acurácia (o que demanda alta disciplina, Shitsuke).</p>
+                    
+                    <ul class="process-steps">
+                        <li>
+                            <strong>Enraizamento do Seiton Digital (Localização Mapeada)</strong>
+                            <p>Implementar o uso obrigatório dos Coletores de Dados. O estoquista deve escanear o código da prateleira/corredor no momento da entrada e saída do item.</p>
+                            <div class="highlight-box highlight-box-processo">
+                                <span class="icon">📱</span>
+                                <strong>Termo Técnico (Coletor de Dados):</strong> Dispositivo portátil que permite a leitura de códigos de barras, facilitando o inventário e o mapeamento da localização em tempo real.
+                            </div>
+                        </li>
+                        <li>
+                            <strong>Consulta Automática e Confiável</strong>
+                            <p>O vendedor, ao verificar a falta de um produto, acessa o estoque da rede, onde o sistema já deve fornecer a informação do estoque real e mapeado das outras filiais (loja 1, 2 e 4).</p>
+                            <p><strong>Benefício:</strong> Elimina a necessidade de ligar para a outra loja.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <h5>2. Automatizando o Processo de Transferência (Fluxo Seiketsu)</h5>
+                <div class="card">
+                    <p>Transformar a confirmação de disponibilidade em uma Ordem de Transferência automática, disparada pelo vendedor.</p>
+                    <p style="color: var(--text-muted); font-style: italic;"><strong>Observação:</strong> É necessário verificar se o sistema (ERP) atual oferece essas funcionalidades de automação ou se será preciso utilizar um sistema externo para essa gestão.</p>
+                    <ul class="process-steps">
+                        <li>
+                            <strong>Ordem de Transferência Digital</strong>
+                            <p>Após o vendedor selecionar o item faltante e verificar a disponibilidade (agora confiável), o sistema deve gerar automaticamente um "Pedido de Separação para Transferência".</p>
+                        </li>
+                        <li>
+                            <strong>Notificação Integrada</strong>
+                            <p>O estoquista na loja de origem recebe uma notificação direta no sistema (ou coletor) com a lista dos itens a serem separados e embalados para o carro de transporte.</p>
+                        </li>
+                        <li>
+                            <strong>Geração Automática do Relatório de Retirada</strong>
+                            <p>Para casos em que o cliente vai buscar o produto na outra filial, o sistema deve gerar e-mail ou notificação (em vez de um relatório impresso), que o cliente pode apresentar na loja de destino.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <h4>B. Melhorias no Processo de Venda, Embalagem e Borderô (Foco em Seiketsu e Shitsuke)</h4>
+                <div class="card">
+                    <p>O processo de venda é a saída do estoque e precisa de padronização máxima (Seiketsu) e disciplina (Shitsuke) para evitar erros na baixa automática de estoque.</p>
+                </div>
+
+                <h5>1. Automação da Geração do Borderô de Entrega (Seiketsu e Kaizen)</h5>
+                <div class="card">
+                    <p>O Borderô (Controle + 1) é o documento logístico preenchido pelo vendedor. O objetivo é eliminar a redundância de preenchimento de dados que já estão na venda.</p>
+                    <ul class="process-steps">
+                        <li>
+                            <strong>Preenchimento Automático de Dados de Venda</strong>
+                            <p>Quando o vendedor acessa o borderô (Controle + 1), o sistema deve importar automaticamente os itens comprados e os dados do cliente/presenteado (se cadastrado para a NF-e).</p>
+                        </li>
+                        <li>
+                            <strong>Integração Logística (API)</strong>
+                            <p>Para entregas terceirizadas (ex: empresa Ágil), o sistema deve ter um módulo de integração para enviar automaticamente o endereço e detalhes da entrega para a plataforma logística.</p>
+                            <div class="highlight-box highlight-box-processo">
+                                <span class="icon">🔗</span>
+                                <strong>Termo Técnico (API):</strong> Interface que permite a comunicação entre o sistema de vendas e o software da transportadora, gerando agilidade e número de rastreio (tracking).
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <h5>2. Inspeção Digital e Controle de Quebras (Seisou Otimizado)</h5>
+                <div class="card">
+                    <p>A fase de conferência na embalagem é crítica. O Seisou (Senso de Limpeza/Inspeção) deve ser aplicado aqui para registrar as condições do produto antes da saída.</p>
+                    <ul class="process-steps">
+                        <li>
+                            <strong>Checklist de Qualidade (Digital)</strong>
+                            <p>O vendedor, ao separar a mercadoria, deve usar um tablet ou coletor para registrar o status do item antes de embalar (inspecionado, testado, etc.).</p>
+                        </li>
+                        <li>
+                            <strong>Fluxo de Correção Automático</strong>
+                            <p>Se uma avaria for registrada pelo vendedor, o sistema automaticamente gera uma solicitação de "Ponto Estoque" (para vender com desconto) ou de reposição ao fornecedor, eliminando a anotação manual e a dependência de controle gerencial para pendências de quebras.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Gestão do Processo -->
+        <section id="gestao" class="fade-in">
+            <h2>Como Garantimos que o 5S Continue Funcionando</h2>
+            
+            <div class="card">
+                <h3>Acompanhamento e Auditoria (Monitoria)</h3>
+                <p>O monitoramento verifica se os resultados estão bons e se as pessoas estão executando as tarefas conforme o padrão.</p>
+                
+                <ul class="steps-list">
+                    <li>
+                        <strong>Equipe de Auditoria:</strong> Forme uma equipe de implantação/monitoramento com, no mínimo, 3 pessoas de setores diferentes
+                    </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Melhoria Contínua (Kaizen)</h3>
+                <p>O 5S funciona junto com a filosofia Lean (que busca eliminar desperdícios). Por isso, o processo nunca termina.</p>
+                
+                <div class="highlight-box">
+                    <span class="icon">🔄</span>
+                    <strong>Revisão dos Padrões:</strong> Usando dados da monitoria, identificamos problemas e oportunidades para definir planos de ação.
+                </div>
+                
+                <ul class="steps-list">
+                    <li>
+                        <strong>Análise de Dados:</strong> Use os resultados das auditorias para identificar pontos de melhoria e problemas recorrentes
+                    </li>
+                    <li>
+                        <strong>Planos de Ação:</strong> Desenvolva ações corretivas específicas para cada problema identificado
+                    </li>
+                    <li>
+                        <strong>Avanço Constante:</strong> Estimule todos a pensar em maneiras de alcançar resultados ainda melhores a cada dia
+                    </li>
+                    <li>
+                        <strong>Cultura de Melhoria:</strong> Transforme a busca por melhorias em um hábito natural de toda a equipe
+                    </li>
+                </ul>
+                
+                <div class="value-highlight">
+                    <h3>Resultado Final</h3>
+                    <p>Ao detalhar e padronizar cada uma dessas etapas operacionais e de controle, aliando-as aos Sensos do 5S, η organização garante não apenas um estoque limpo, mas um processo de aquisição e venda <strong>ágil, seguro e com custos otimizados</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Resumo Executivo -->
+        <section id="resumo" class="fade-in">
+            <h2>Resumo Executivo: Benefícios do 5S Integrado com IA</h2>
+            
+            <div class="card">
+                <h3>Benefícios Operacionais Esperados</h3>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Área de Impacto</th>
+                                <th>Benefícios Específicos</th>
+                                <th>Indicadores de Sucesso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Compras Inteligentes</strong></td>
+                                <td>Previsão automática de demanda, comparação inteligente de fornecedores, cálculo automático de custos</td>
+                                <td>Redução de 30% no capital imobilizado em estoque, 15% de economia em compras</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estoque</strong></td>
+                                <td>Localização rápida de produtos, redução de quebras, otimização do espaço</td>
+                                <td>Tempo de separação reduzido em 50%, 25% menos produtos em falta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vendas</strong></td>
+                                <td>Maior disponibilidade de produtos, atendimento mais rápido, redução de transferências</td>
+                                <td>Aumento de 20% na satisfação do cliente, 10% no ticket médio</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Financeiro</strong></td>
+                                <td>Redução de perdas, melhor giro de estoque, otimização do fluxo de caixa</td>
+                                <td>Redução de 25% nas perdas por avarias, 20% melhoria no giro</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gestão Inteligente</strong></td>
+                                <td>Decisões baseadas em dados, automatização de processos, redução de erros manuais</td>
+                                <td>90% de precisão nas previsões, 40% redução no tempo de cotação</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Cronograma de Implantação Atualizado</h3>
+                
+                <ol class="steps-list">
+                    <li>
+                        <strong>Semana 1-2: Treinamento e Preparação</strong>
+                        <p>Capacitação da equipe, registro fotográfico da situação atual, definição de responsabilidades, setup da planilha inteligente</p>
+                    </li>
+                    <li>
+                        <strong>Semana 3-4: Aplicação S1 e S2 + IA</strong>
+                        <p>Descarte de itens desnecessários, reorganização do layout, implementação da identificação visual, início do uso da ferramenta de IA</p>
+                    </li>
+                    <li>
+                        <strong>Semana 5-6: Aplicação S3 e S4 + Automação</strong>
+                        <p>Estabelecimento de rotinas de limpeza, padronização de processos, integração completa da planilha com o sistema</p>
+                    </li>
+                    <li>
+                        <strong>Semana 7-8: Aplicação S5 + Otimização IA</strong>
+                        <p>Implementação do sistema de auditoria, início do monitoramento, ajustes finais na ferramenta de IA</p>
+                    </li>
+                    <li>
+                        <strong>A partir da Semana 9: Sustentação e Evolução</strong>
+                        <p>Auditorias semanais, melhorias contínuas, expansão da IA para outras áreas, análise de resultados</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card card-ia">
+                <h3>Investimento e ROI da Implementação</h3>
+                
+                <div class="table-container">
+                    <table class="ia-table">
+                        <thead>
+                            <tr>
+                                <th>Componente</th>
+                                <th>Investimento</th>
+                                <th>Economia Mensal</th>
+                                <th>ROI (meses)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Planilha Inteligente</strong></td>
+                                <td>R$ 2.000 (desenvolvimento)</td>
+                                <td>R$ 3.500 (redução de erros)</td>
+                                <td>0,6</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Treinamento 5S + IA</strong></td>
+                                <td>R$ 5.000 (consultoria)</td>
+                                <td>R$ 8.000 (eficiência)</td>
+                                <td>0,7</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reorganização Física</strong></td>
+                                <td>R$ 3.000 (materiais)</td>
+                                <td>R$ 2.000 (tempo de busca)</td>
+                                <td>1,5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total</strong></td>
+                                <td><strong>R$ 10.000</strong></td>
+                                <td><strong>R$ 13.500</strong></td>
+                                <td><strong>0,8</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="highlight-box highlight-box-ia">
+                    <span class="icon">💰</span>
+                    <strong>Retorno Esperado:</strong> O investimento se paga em menos de 1 mês, gerando uma economia anual de R$ 162.000 para a empresa.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Palavras Finais</h3>
+                <p>Este manual representa mais que um conjunto de procedimentos - é um convite para transformarmos nossa cultura organizacional através da integração entre metodologia 5S e inteligência artificial. Cada colaborador é um agente de mudança, responsável por manter e aprimorar continuamente nosso ambiente de trabalho.</p>
+                
+                <div class="highlight-box">
+                    <span class="icon">🎯</span>
+                    <strong>Lembre-se:</strong> O 5S integrado com IA não é um projeto com início, meio e fim. É uma jornada contínua de excelência que beneficia a todos: empresa, colaboradores e clientes, potencializada pela tecnologia.
+                </div>
+                
+                <p>Juntos, vamos transformar a Casa Goianita em um exemplo de organização, eficiência e inovação no varejo de utilidades domésticas, onde a tradição do 5S encontra o futuro da gestão inteligente.</p>
+                
+                <div class="value-highlight">
+                    <h3>Próximos Passos</h3>
+                    <p>Para dar início à implementação, entre em contato com a equipe de consultoria para agendar a primeira reunião de planejamento e setup da planilha inteligente. O futuro da gestão eficiente começa hoje!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-34.png" 
+             alt="Logo Live Consultoria" class="footer-logo" loading="lazy">
+        <p class="footer-text">
+            Manual desenvolvido pela Live Consultoria para a Casa Goianita<br>
+            Transformando ambientes de trabalho através da metodologia 5S integrada às operações e IA<br>
+            <strong>Versão 2.0 - 2025</strong>
+        </p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const content = document.getElementById('content');
+            const btn = document.querySelector('.expand-btn');
+            
+            if (sidebar.style.display === 'none') {
+                sidebar.style.display = 'block';
+                content.classList.add('expanded');
+                btn.innerHTML = '◀';
+            } else {
+                sidebar.style.display = 'none';
+                content.classList.remove('expanded');
+                btn.innerHTML = '▶';
+            }
+        }
+
+        // Intersection Observer para animações
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas as seções
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll para navegação
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = 80;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Destacar seção ativa na navegação
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = '';
+                link.style.color = '';
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.style.background = 'var(--accent-color)';
+                    link.style.color = 'var(--primary-bg)';
+                }
+            });
+        });
+
+        // Adicionar loading lazy para melhor performance
+        document.querySelectorAll('img').forEach(img => {
+            if (!img.hasAttribute('loading')) {
+                img.setAttribute('loading', 'lazy');
+            }
+        });
+
+        // Funcionalidade de impressão
+        /*
+        function printManual() {
+            window.print();
+        }
+
+        // Adicionar botão de impressão
+        const printButton = document.createElement('button');
+        printButton.innerHTML = '🖨️ Imprimir Manual';
+        printButton.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 232, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        `;
+        
+        printButton.addEventListener('click', printManual);
+        printButton.addEventListener('mouseenter', () => {
+            printButton.style.transform = 'scale(1.05)';
+            printButton.style.boxShadow = '0 6px 20px rgba(0, 232, 0, 0.4)';
+        });
+        printButton.addEventListener('mouseleave', () => {
+            printButton.style.transform = 'scale(1)';
+            printButton.style.boxShadow = '0 4px 15px rgba(0, 232, 0, 0.3)';
+        });
+        
+        document.body.appendChild(printButton);
+        */
+
+        // Funcionalidade de busca rápida
+        function addSearchFunctionality() {
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = 'Buscar no manual... (Ctrl+F)';
+            searchInput.style.cssText = `
+                position: fixed;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 10px 15px;
+                border: 1px solid var(--border-color);
+                border-radius: 25px;
+                background: var(--card-bg);
+                color: var(--text-primary);
+                width: 300px;
+                z-index: 1002;
+                display: none;
+                font-family: var(--font-primary);
+            `;
+            
+            document.body.appendChild(searchInput);
+            
+            // Toggle busca com Ctrl+F
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'f') {
+                    e.preventDefault();
+                    searchInput.style.display = searchInput.style.display === 'none' ? 'block' : 'none';
+                    if (searchInput.style.display === 'block') {
+                        searchInput.focus();
+                    }
+                }
+                
+                // Fechar busca com ESC
+                if (e.key === 'Escape') {
+                    searchInput.style.display = 'none';
+                    searchInput.value = '';
+                    // Limpar highlights
+                    document.querySelectorAll('.search-highlight').forEach(el => {
+                        el.classList.remove('search-highlight');
+                    });
+                }
+            });
+            
+            // Funcionalidade de busca
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                
+                // Limpar highlights anteriores
+                document.querySelectorAll('.search-highlight').forEach(el => {
+                    el.classList.remove('search-highlight');
+                });
+                
+                if (searchTerm.length > 2) {
+                    const allText = document.querySelectorAll('p, li, td, th, h1, h2, h3, h4');
+                    
+                    allText.forEach(element => {
+                        const text = element.textContent.toLowerCase();
+                        if (text.includes(searchTerm)) {
+                            element.classList.add('search-highlight');
+                        }
+                    });
+                }
+            });
+            
+            // Adicionar estilo para highlight
+            const style = document.createElement('style');
+            style.textContent = `
+                .search-highlight {
+                    background-color: rgba(0, 232, 0, 0.3) !important;
+                    transition: background-color 0.3s ease;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        addSearchFunctionality();
+
+        // Adicionar contador de progresso de leitura
+        function addProgressBar() {
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: linear-gradient(90deg, var(--accent-color), #00ff00);
+                z-index: 1003;
+                transition: width 0.3s ease;
+                box-shadow: var(--accent-glow);
+            `;
+            
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.body.offsetHeight - window.innerHeight;
+                const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+                progressBar.style.width = scrollPercent + '%';
+            });
+        }
+        
+        addProgressBar();
+
+        // Adicionar funcionalidade de voltar ao topo
+        function addBackToTop() {
+            const backToTopButton = document.createElement('button');
+            backToTopButton.innerHTML = '⬆️';
+            backToTopButton.title = 'Voltar ao topo';
+            backToTopButton.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                right: 20px;
+                background: var(--card-bg);
+                color: var(--accent-color);
+                border: 1px solid var(--accent-color);
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                font-size: 20px;
+                cursor: pointer;
+                opacity: 0;
+                transition: all 0.3s ease;
+                z-index: 1001;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+            
+            document.body.appendChild(backToTopButton);
+            
+            // Mostrar/esconder botão baseado no scroll
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.opacity = '1';
+                    backToTopButton.style.transform = 'scale(1)';
+                } else {
+                    backToTopButton.style.opacity = '0';
+                    backToTopButton.style.transform = 'scale(0.8)';
+                }
+            });
+            
+            // Funcionalidade de voltar ao topo
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Efeitos hover
+            backToTopButton.addEventListener('mouseenter', () => {
+                backToTopButton.style.background = 'var(--accent-color)';
+                backToTopButton.style.color = 'var(--primary-bg)';
+                backToTopButton.style.transform = 'scale(1.1)';
+            });
+            
+            backToTopButton.addEventListener('mouseleave', () => {
+                backToTopButton.style.background = 'var(--card-bg)';
+                backToTopButton.style.color = 'var(--accent-color)';
+                backToTopButton.style.transform = 'scale(1)';
+            });
+        }
+        
+        addBackToTop();
+
+        // Adicionar funcionalidade de modo escuro/claro (toggle)
+        function addThemeToggle() {
+            const themeToggle = document.createElement('button');
+            themeToggle.innerHTML = '🌙';
+            themeToggle.title = 'Alternar tema';
+            themeToggle.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--card-bg);
+                color: var(--accent-color);
+                border: 1px solid var(--accent-color);
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                z-index: 1004;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+            
+            document.body.appendChild(themeToggle);
+            
+            let isDarkMode = true;
+            
+            themeToggle.addEventListener('click', () => {
+                if (isDarkMode) {
+                    // Modo claro
+                    document.documentElement.style.setProperty('--primary-bg', '#f5f5f5');
+                    document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                    document.documentElement.style.setProperty('--text-primary', '#333333');
+                    document.documentElement.style.setProperty('--text-muted', '#666666');
+                    document.documentElement.style.setProperty('--text-subtle', '#888888');
+                    document.documentElement.style.setProperty('--border-color', 'rgba(0, 0, 0, 0.1)');
+                    themeToggle.innerHTML = '☀️';
+                    isDarkMode = false;
+                } else {
+                    // Modo escuro (padrão)
+                    document.documentElement.style.setProperty('--primary-bg', '#06192a');
+                    document.documentElement.style.setProperty('--card-bg', '#0A243D');
+                    document.documentElement.style.setProperty('--text-primary', '#ffffff');
+                    document.documentElement.style.setProperty('--text-muted', '#cccccc');
+                    document.documentElement.style.setProperty('--text-subtle', '#a0a0a0');
+                    document.documentElement.style.setProperty('--border-color', 'rgba(255, 255, 255, 0.1)');
+                    themeToggle.innerHTML = '🌙';
+                    isDarkMode = true;
+                }
+            });
+        }
+        
+        addThemeToggle();
+
+        // Adicionar indicador de seção atual
+        function addSectionIndicator() {
+            const indicator = document.createElement('div');
+            indicator.style.cssText = `
+                position: fixed;
+                left: 20px;
+                bottom: 20px;
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+                color: var(--text-muted);
+                z-index: 1001;
+                opacity: 0;
+                transition: all 0.3s ease;
+            `;
+            
+            document.body.appendChild(indicator);
+            
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section');
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        currentSection = section.querySelector('h1, h2').textContent;
+                    }
+                });
+                
+                if (currentSection) {
+                    indicator.textContent = currentSection;
+                    indicator.style.opacity = '1';
+                } else {
+                    indicator.style.opacity = '0';
+                }
+            });
+        }
+        
+        addSectionIndicator();
+
+        // Adicionar funcionalidade de compartilhamento
+        function addShareButton() {
+            if (navigator.share) {
+                const shareButton = document.createElement('button');
+                shareButton.innerHTML = '📤 Compartilhar';
+                shareButton.style.cssText = `
+                    position: fixed;
+                    bottom: 140px;
+                    right: 20px;
+                    background: var(--accent-color);
+                    color: var(--primary-bg);
+                    border: none;
+                    padding: 10px 15px;
+                    border-radius: 20px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    font-size: 0.9rem;
+                    transition: all 0.3s ease;
+                    z-index: 1001;
+                `;
+                
+                document.body.appendChild(shareButton);
+                
+                shareButton.addEventListener('click', async () => {
+                    try {
+                        await navigator.share({
+                            title: 'Manual 5S - Casa Goianita',
+                            text: 'Manual completo de gestão de estoque com metodologia 5S e IA',
+                            url: window.location.href
+                        });
+                    } catch (err) {
+                        console.log('Erro ao compartilhar:', err);
+                    }
+                });
+            }
+        }
+        
+        addShareButton();
+
+        // Inicializar todas as funcionalidades quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Manual 5S Casa Goianita carregado com sucesso!');
+            
+            // Adicionar efeito de digitação no título principal
+            const mainTitle = document.querySelector('h1');
+            if (mainTitle) {
+                const text = mainTitle.textContent;
+                mainTitle.textContent = '';
+                let i = 0;
+                
+                const typeWriter = () => {
+                    if (i < text.length) {
+                        mainTitle.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    }
+                };
+                
+                setTimeout(typeWriter, 500);
+            }
+        });
+
+        // Adicionar funcionalidade de salvar progresso de leitura
+        function saveReadingProgress() {
+            window.addEventListener('scroll', () => {
+                const scrollPercent = (window.pageYOffset / (document.body.offsetHeight - window.innerHeight)) * 100;
+                localStorage.setItem('manual5s_progress', scrollPercent);
+            });
+            
+            // Restaurar progresso ao carregar a página
+            const savedProgress = localStorage.getItem('manual5s_progress');
+            if (savedProgress) {
+                setTimeout(() => {
+                    const targetScroll = (parseFloat(savedProgress) / 100) * (document.body.offsetHeight - window.innerHeight);
+                    window.scrollTo({
+                        top: targetScroll,
+                        behavior: 'smooth'
+                    });
+                }, 1000);
+            }
+        }
+        
+        saveReadingProgress();
+    </script>
+</body>
+</html>
