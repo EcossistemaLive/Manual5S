@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manual 5S Completo - Casa Goianita | Gestão de Estoque e Operações</title>
     
-    <!-- Fontes do Sistema de Design -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -645,16 +644,13 @@
     </style>
 </head>
 <body>
-    <!-- Header Fixo -->
     <header>
         <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" 
              alt="Logo Live Consultoria" class="logo" loading="lazy">
         <div class="header-title">Manual 5S Completo - Casa Goianita</div>
     </header>
 
-    <button class="expand-btn" onclick="toggleSidebar()">▶</button>
     <div class="sidebar" id="sidebar">
-        <!-- Navegação Lateral -->
         <nav class="nav-menu">
             <a href="#introducao">Introdução</a>
             <a href="#metodologia">Metodologia</a>
@@ -668,7 +664,6 @@
     </div>
 
     <main class="content" id="content">
-        <!-- Seção de Introdução -->
         <section id="introducao" class="fade-in">
             <h1>Manual Completo 5S: Gestão de Estoque Casa Goianita</h1>
             
@@ -688,7 +683,6 @@
             </div>
         </section>
 
-        <!-- Seção da Metodologia -->
         <section id="metodologia" class="fade-in">
             <h2>O que é a Metodologia 5S?</h2>
             
@@ -736,7 +730,6 @@
             </div>
         </section>
 
-        <!-- Seção do Plano de Jogo -->
         <section id="plano" class="fade-in">
             <h2>Como Este Programa Funciona (Nosso Plano de execução)</h2>
             
@@ -760,7 +753,6 @@
             </div>
         </section>
 
-        <!-- Seção de Aquisição e Recebimento -->
         <section id="aquisicao" class="fade-in">
             <h2>I. Aquisição e Recebimento de Produtos (Processo de Compras)</h2>
             
@@ -810,7 +802,7 @@
                 <h4>B. Rotina de Cotação e Pedido com Inteligência Artificial (Processo Otimizado)</h4>
                 
                 <div class="card card-ia">
-                    <p>O processo de cotação e "rodagem do pedido" é onde a automação e a inteligência (Kaizen) podem gerar o maior ganho de produtividade e padronização (Seiketsu), transformando a dependência do "feeling" (percepção pessoal) em um processo estruturado e automático, sustentado por dados.</p>
+                    <p>O processo de cotação e "rodagem do pedido" é onde η automação e a inteligência (Kaizen) podem gerar o maior ganho de produtividade e padronização (Seiketsu), transformando a dependência do "feeling" (percepção pessoal) em um processo estruturado e automático, sustentado por dados.</p>
                 </div>
 
                 <div class="ia-section">
@@ -1009,7 +1001,6 @@
             </div>
         </section>
 
-        <!-- Seção de Aplicação dos 5S -->
         <section id="aplicacao" class="fade-in">
             <h2>II. Gestão Operacional do Estoque (Os 5S Detalhados)</h2>
             
@@ -1018,7 +1009,6 @@
                 <strong>A excelência em 5S no depósito garante a segurança e a organização necessária para a movimentação rápida de utilidades domésticas (muitas vezes frágeis).</strong>
             </div>
 
-            <!-- Timeline dos 5S -->
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-content">
@@ -1103,7 +1093,6 @@
             </div>
         </section>
 
-        <!-- Seção de Saída de Estoque -->
         <section id="saida" class="fade-in">
             <h2>III. Saída de Estoque (Vendas e Transferências)</h2>
             
@@ -1199,7 +1188,6 @@
             </div>
         </section>
 
-        <!-- Seção de Gestão do Processo -->
         <section id="gestao" class="fade-in">
             <h2>Como Garantimos que o 5S Continue Funcionando</h2>
             
@@ -1244,7 +1232,6 @@
             </div>
         </section>
 
-        <!-- Seção de Resumo Executivo -->
         <section id="resumo" class="fade-in">
             <h2>Resumo Executivo: Benefícios do 5S Integrado com IA</h2>
             
@@ -1385,7 +1372,6 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer>
         <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-34.png" 
              alt="Logo Live Consultoria" class="footer-logo" loading="lazy">
@@ -1781,7 +1767,11 @@
             });
         }
         
-        addSectionIndicator();
+        // ===============================================================
+        // ALTERAÇÃO 2: A linha abaixo (indicador de rolagem) foi comentada 
+        // para ficar oculta, como pediste.
+        // ===============================================================
+        // addSectionIndicator();
 
         // Adicionar funcionalidade de compartilhamento
         function addShareButton() {
@@ -1820,7 +1810,11 @@
             }
         }
         
-        addShareButton();
+        // ===============================================================
+        // ALTERAÇÃO 3: A linha abaixo (botão compartilhar) foi comentada 
+        // para ficar oculta, como pediste.
+        // ===============================================================
+        // addShareButton();
 
         // Inicializar todas as funcionalidades quando a página carregar
         document.addEventListener('DOMContentLoaded', () => {
